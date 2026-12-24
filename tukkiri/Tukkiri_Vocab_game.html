@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tukkiri ｜ つきっきり英検準１級 単語</title><style>
+    :root{
+      --bg:#0f1220;
+      --text:#eaf0ff;
+      --muted:#aab4d6;
+      --good:#20c997;
+      --bad:#ff5d6c;
+      --accent:#7c5cff;
+      --shadow: 0 12px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans JP", sans-serif;
+      background: radial-gradient(1200px 800px at 30% 20%, #1b2050, var(--bg));
+      color:var(--text);
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+    }
+    .app{
+      width:min(980px, 100%);
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:14px;
+    }
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      padding:14px 16px;
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.06);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight:800;
+      letter-spacing:.3px;
+    }
+    .pill{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.08);
+      color:var(--muted);
+      font-weight:600;
+      white-space:nowrap;
+    }
+    .pill strong{color:var(--text)}
+    .grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:14px;
+    }
+    @media (max-width: 860px){
+      .grid{grid-template-columns:1fr}
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .cardHeader{
+      padding:14px 16px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      background: rgba(0,0,0,.16);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .cardHeader h2{
+      margin:0;
+      font-size:16px;
+      color:var(--muted);
+      font-weight:800;
+      letter-spacing:.2px;
+    }
+    .content{padding:16px}
+    .questionBox{
+      background: rgba(0,0,0,.16);
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: 16px;
+      padding:16px;
+      margin-bottom:14px;
+    }
+    .qMeta{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      color:var(--muted);
+      font-weight:700;
+      font-size:13px;
+      margin-bottom:10px;
+    }
+    .qText{
+      font-size:28px;
+      font-weight:900;
+      line-height:1.15;
+      margin:0;
+      letter-spacing:.2px;
+      word-break:break-word;
+    }
+    .dirTag{
+      font-size:12px;
+      font-weight:900;
+      color: rgba(255,255,255,.90);
+      background: rgba(124,92,255,.30);
+      border: 1px solid rgba(124,92,255,.55);
+      padding:6px 10px;
+      border-radius: 999px;
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      white-space:nowrap;
+    }
+    .choices{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+    }
+    @media (max-width: 560px){
+      .choices{grid-template-columns:1fr}
+      .qText{font-size:24px}
+    }
+    button.choice{
+      width:100%;
+      border:none;
+      border-radius: 16px;
+      padding:14px 14px;
+      font-size:16px;
+      font-weight:800;
+      color:var(--text);
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.12);
+      cursor:pointer;
+      transition: transform .06s ease, background .2s ease, border .2s ease;
+      text-align:left;
+      min-height:52px;
+    }
+    button.choice:hover{ transform: translateY(-1px); background: rgba(255,255,255,.12); }
+    button.choice:disabled{ cursor:not-allowed; opacity:.9 }
+    button.choice.good{
+      background: rgba(32,201,151,.18);
+      border: 1px solid rgba(32,201,151,.65);
+    }
+    button.choice.bad{
+      background: rgba(255,93,108,.16);
+      border: 1px solid rgba(255,93,108,.65);
+    }
+    .footerRow{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+      margin-top:14px;
+    }
+    .btn{
+      border:none;
+      border-radius: 999px;
+      padding:10px 14px;
+      font-weight:900;
+      cursor:pointer;
+      color:var(--text);
+      background: rgba(124,92,255,.34);
+      border: 1px solid rgba(124,92,255,.60);
+    }
+    .btn.secondary{
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.14);
+      color:var(--muted);
+    }
+    .btn:active{ transform: translateY(1px); }
+    .progressWrap{
+      width:100%;
+      height:10px;
+      background: rgba(255,255,255,.08);
+      border-radius:999px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.10);
+    }
+    .progress{
+      height:100%;
+      width:0%;
+      background: linear-gradient(90deg, rgba(124,92,255,.95), rgba(32,201,151,.95));
+      transition: width .25s ease;
+    }
+    .bearStage{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    .bearBody{
+      padding:18px 16px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-direction:column;
+      gap:10px;
+    }
+    .bear{
+      font-size: 76px;
+      filter: drop-shadow(0 10px 14px rgba(0,0,0,.35));
+      transform-origin: 50% 70%;
+    }
+    .bear.dance{
+      animation: dance .45s ease-in-out infinite alternate;
+    }
+    @keyframes dance{
+      0%{ transform: rotate(-7deg) translateY(0px) scale(1.02); }
+      100%{ transform: rotate(7deg) translateY(-2px) scale(1.05); }
+    }
+    .reward{
+      font-size:14px;
+      color:var(--muted);
+      font-weight:800;
+      text-align:center;
+      line-height:1.5;
+    }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 12px;
+      border-radius:999px;
+      background: rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.12);
+      color:var(--muted);
+      font-weight:900;
+      justify-content:center;
+      white-space:nowrap;
+    }
+    .bigWin{
+      margin-top:6px;
+      font-weight:1000;
+      color: var(--text);
+      font-size:18px;
+    }
+    .hint{
+      color:var(--muted);
+      font-size:13px;
+      font-weight:700;
+      line-height:1.5;
+    }
+    .toast{
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      background: rgba(0,0,0,.55);
+      border: 1px solid rgba(255,255,255,.18);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      opacity: 0;
+      pointer-events:none;
+      transition: opacity .25s ease, transform .25s ease;
+      backdrop-filter: blur(8px);
+    }
+    .toast.show{
+      opacity: 1;
+      transform: translateX(-50%) translateY(-6px);
+    }
+
+    /* Missed card title color */
+    .missTitle{ color: rgba(255,255,255,.92); font-weight:1000; }
+  
+    body{align-items:flex-start;padding:24px 18px 40px}
+    .app{margin:auto;width:min(1080px,100%)}
+    h1{font-size:18px;margin:0;overflow-wrap:anywhere;line-height:1.5}
+    .subline{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.6}
+    .topbar{align-items:flex-start;flex-wrap:wrap}
+    .metrics{display:flex;gap:8px;flex-wrap:wrap}
+    .controls{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:14px 16px}
+    label{font-size:13px;color:var(--muted);font-weight:700}
+    select{max-width:100%;color:var(--text);background:#1c2345;border:1px solid #6472a4;border-radius:10px;padding:9px;font-size:14px}
+    .lesson-select{flex:1;min-width:0}.lesson-select select{width:100%;margin-top:5px}
+    .time-setting{display:flex;flex-direction:column;gap:5px}
+    .sound-label{display:flex;gap:6px;align-items:center;white-space:nowrap}
+    .sound-label input{width:18px;height:18px;accent-color:var(--accent)}
+    .btn:disabled,select:disabled{opacity:.5;cursor:not-allowed}
+    button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #ffe69c;outline-offset:4px}
+    a{color:#d7d0ff}.nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;padding:2px 4px}
+    .choices{min-height:124px}.choice-label{display:inline-flex;justify-content:center;align-items:center;min-width:24px;height:24px;margin-right:9px;background:rgba(255,255,255,.12);border-radius:6px;font-size:12px}
+    .choice-mark{float:right;margin-left:7px}.qText{line-height:1.45;font-size:30px;min-height:87px}
+    .qMeta{align-items:center;flex-wrap:wrap;line-height:1.6}.feedback{margin-top:12px;line-height:1.6;min-height:52px;color:var(--text);font-weight:750}
+    .progressWrap{margin-bottom:14px}.footerRow{align-items:flex-start}.result-note{font-size:13px;color:var(--muted);line-height:1.7}
+    .bear{min-height:100px}.bearBody{padding:22px 16px}.bigWin{font-size:19px}
+    .small-stats{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;font-size:13px;color:var(--muted);line-height:1.9}
+    .small-stats strong{color:var(--text)}.missed-item{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1);color:var(--text);font-size:14px;line-height:1.65}
+    .missed-item strong{font-size:16px}.missed-item:last-child{border:0}.missed-item span{color:var(--muted)}
+    details.word-list{padding:15px 16px}summary{cursor:pointer;font-size:14px;font-weight:800;color:var(--text)}
+    table{border-collapse:collapse;width:100%;margin-top:14px;text-align:left;font-size:14px}th,td{padding:10px 8px;border-bottom:1px solid rgba(255,255,255,.12);vertical-align:top;line-height:1.6}th{color:var(--muted)}td:first-child{width:48px;color:var(--muted)}td:nth-child(2){font-weight:800;overflow-wrap:anywhere}
+    .catalog{padding:16px}.catalog h2{margin:2px 0 10px;font-size:16px}.catalog-intro{color:var(--muted);font-size:13px;line-height:1.7;margin-bottom:16px}.lesson-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.lesson-card{display:block;cursor:pointer;border:1px solid rgba(255,255,255,.16);border-radius:14px;background:rgba(255,255,255,.05);color:var(--text);text-align:left;padding:14px;line-height:1.6;font:inherit;font-size:13px}.lesson-card strong{font-size:17px}.lesson-card small{color:var(--muted)}.lesson-card.active{border:2px solid #a99aff;background:rgba(124,92,255,.18)}.lesson-card:disabled{cursor:not-allowed;opacity:.6}
+    .brand{align-items:flex-start}.brand-icon{font-size:27px}.time-low{color:#ffe69c!important}.muted{color:var(--muted)}
+    [hidden]{display:none!important}
+    @media(max-width:600px){body{padding:12px 10px 28px}.lesson-grid{grid-template-columns:1fr}.topbar{padding:14px}.metrics{gap:6px}.pill{padding:7px 9px;font-size:13px}h1{font-size:16px}.controls{gap:12px}.lesson-select{flex-basis:100%}.qText{font-size:25px}.content{padding:13px}.cardHeader{padding:12px 13px}.dirTag{font-size:11px;padding:5px 7px}.choices{min-height:238px}button.choice{font-size:15px;padding:12px}.bear{font-size:66px}.bearBody{padding:15px}table{font-size:13px}th,td{padding:8px 5px}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}.bear.dance{animation:none}}
+select{max-width:100%;padding:10px;border-radius:10px;background:#27324c;color:white} .controls{flex-wrap:wrap} form{width:100%} @media(max-width:650px){.controls{display:flex;gap:6px}select{font-size:14px}.qText{font-size:22px}}</style></head>
+
+<body>
+<main class="app">
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon" aria-hidden="true">🐻</span><div>
+      <h1 id="lessonTitle">Tukkiri ｜ つきっきり英検準１級 単語</h1>
+      <div class="subline" id="lessonSubtitle">全問 / 4択 / 英語 ⇄ 日本語</div>
+    </div></div>
+    <div class="metrics">
+      <div class="pill">⏱ <strong id="time">2:30</strong></div>
+      <div class="pill">✓ 正解 <strong id="score">0</strong> / <span id="total">20</span></div>
+      <div class="pill">🎁 今日 <strong id="rewardCount">0</strong></div>
+    </div>
+  </header>
+
+  <section class="card" aria-label="ゲーム設定">
+    <div class="controls">
+      
+      <select id="lessonSelect"><option value="unit1">Unit 01（14語）</option><option value="unit2">Unit 02（13語）</option><option value="unit3">Unit 03（14語）</option><option value="unit4">Unit 04（14語）</option><option value="unit5">Unit 05（14語）</option><option value="unit6">Unit 06（13語）</option><option value="unit7">Unit 07（15語）</option><option value="unit8">Unit 08（14語）</option><option value="unit9">Unit 09（13語）</option><option value="unit10">Unit 10（15語）</option><option value="unit11">Unit 11（14語）</option><option value="unit12">Unit 12（14語）</option><option value="unit13">Unit 13（15語）</option><option value="unit14">Unit 14（13語）</option><option value="unit15">Unit 15（12語）</option><option value="unit16">Unit 16（14語）</option><option value="unit17">Unit 17（12語）</option><option value="unit18">Unit 18（11語）</option><option value="unit19">Unit 19（14語）</option><option value="unit20">Unit 20（14語）</option><option value="unit21">Unit 21（16語）</option><option value="unit22">Unit 22（13語）</option><option value="unit23">Unit 23（13語）</option><option value="unit24">Unit 24（14語）</option><option value="unit25">Unit 25（14語）</option><option value="unit26">Unit 26（17語）</option><option value="unit27">Unit 27（15語）</option><option value="unit28">Unit 28（16語）</option><option value="unit29">Unit 29（16語）</option><option value="unit30">Unit 30（16語）</option><option value="unit31">Unit 31（16語）</option><option value="unit32">Unit 32（14語）</option><option value="unit33">Unit 33（14語）</option><option value="unit34">Unit 34（15語）</option><option value="unit35">Unit 35（15語）</option><option value="unit36">Unit 36（16語）</option><option value="unit37">Unit 37（15語）</option><option value="unit38">Unit 38（15語）</option><option value="unit39">Unit 39（16語）</option><option value="unit40">Unit 40（15語）</option></select><select id="mode"><option>４択 ミックス</option><option>４択 英→日</option><option>４択 日→英</option><option>タイピング 頭文字あり</option><option>タイピング ヒントなし</option></select><label class="time-setting">制限時間<select id="timeSetting"><option value="150" selected>2分30秒</option><option value="120">2分</option><option value="180">3分</option><option value="300">5分</option><option value="600">10分</option></select></label>
+      <label class="sound-label"><input type="checkbox" id="soundSetting" checked>ご褒美の音 🎵</label>
+    </div>
+  </section>
+  <div class="grid">
+    <section class="card" aria-label="単語クイズ">
+      <div class="cardHeader"><h2>Question</h2><span class="dirTag" id="dirTag">↔ 英語 ⇄ 日本語</span></div>
+      <div class="content">
+        <div class="progressWrap" role="progressbar" aria-label="回答した問題" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" id="progressWrap"><div class="progress" id="progress"></div></div>
+        <div class="questionBox">
+          <div class="qMeta"><span id="qCounter">Q 0 / 20</span><span id="wordNumber">No. 001–020</span></div>
+          <p class="qText" id="qText">Start を押してね</p>
+        </div>
+        <div class="choices" id="choices"></div>
+        <div id="statusText" class="feedback" role="status" aria-live="polite">全問をシャッフルして出題します。</div>
+        <div class="footerRow"><div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn" id="startBtn" type="button">Start / はじめる</button>
+          <button class="btn secondary" id="restartBtn" type="button" disabled>やり直す</button>
+        </div></div>
+        <p class="hint" id="hint">時間内に最後まで答えると、くまが踊るよ！　４択は数字キーでも回答できます。タイピングは英語を入力して Enter。わからないときは空欄で進めます。</p>
+      </div>
+    </section>
+    <aside class="bearStage">
+      <section class="card" aria-label="クマのご褒美">
+        <div class="cardHeader"><h2>Bear Reward</h2><span class="badge" id="limitBadge">Finish in 2:30</span></div>
+        <div class="bearBody">
+          <div class="bear" id="bear" aria-hidden="true">🐻</div>
+          <div class="badge">Status: <span id="bearStatus">Waiting</span></div>
+          <div class="bigWin" id="bigWin" hidden>YOU DID IT! 🎉</div>
+          <div class="reward" id="bearMessage">全問にチャレンジしよう！</div>
+          <div class="small-stats"><span>最高得点 <strong id="bestScore">—</strong></span><span>挑戦 <strong id="attemptCount">0</strong> 回</span></div>
+        </div>
+      </section>
+      <section class="card" id="missedCard" hidden>
+        <div class="cardHeader"><h2 class="missTitle">復習する単語</h2><span class="badge" id="missedCount">0語</span></div>
+        <div class="content"><div id="missedList"></div><button class="btn" id="reviewBtn" type="button" style="margin-top:14px">この単語だけもう一度</button></div>
+      </section>
+    </aside>
+  </div>
+  <details class="card word-list" id="wordList"><summary id="wordListSummary">この単語を確認する</summary><table><thead><tr><th>No.</th><th>英単語</th><th>日本語</th></tr></thead><tbody id="wordListBody"></tbody></table></details>
+  
+  
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script id="lessonData" type="application/json">[{"title": "Tukkiri ｜ つきっきり英検準１級 単語", "key": "unit1", "category": "Unit 01", "words": [{"en": "be committed to", "ja": "専念している", "id": 1}, {"en": "commit", "ja": "犯す", "id": 2}, {"en": "conscious", "ja": "意識している", "id": 3}, {"en": "definitely", "ja": "間違いなく", "id": 4}, {"en": "discipline", "ja": "規律・自制心", "id": 5}, {"en": "enroll", "ja": "入学する", "id": 6}, {"en": "in shape", "ja": "体調がよい", "id": 7}, {"en": "nutritious", "ja": "栄養価の高い", "id": 8}, {"en": "regularly", "ja": "定期的に", "id": 9}, {"en": "regulation", "ja": "規制・規則", "id": 10}, {"en": "sign up for", "ja": "申し込む", "id": 11}, {"en": "take up", "ja": "趣味として始める", "id": 12}, {"en": "workout", "ja": "運動", "id": 13}, {"en": "workplace", "ja": "職場", "id": 14}]}, {"title": "Tukkiri ｜ つきっきり英検準１級 単語", "key": "unit2", "category": "Unit 02", "words": [{"en": "apparently", "ja": "どうやら", "id": 15}, {"en": "be fond of", "ja": "好む", "id": 16}, {"en": "commercial", "ja": "商業上の", "id": 17}, {"en": "complex", "ja": "複合施設", "id": 18}, {"en": "current", "ja": "現在の", "id": 19}, {"en": "demolish", "ja": "建物を解体する", "id": 20}, {"en": "fond", "ja": "愛情のこもった", "id": 21}, {"en": "guideline", "ja": "指針", "id": 22}, {"en": "priority", "ja": "優先事項", "id": 23}, {"en": "restore", "ja": "修復する", "id": 24}, {"en": "site", "ja": "用地・遺跡", "id": 25}, {"en": "tear down", "ja": "取り壊す（句）", "id": 26}, {"en": "vulnerable", "ja": "傷つきやすい", "id": 27}]}, {"title": "Tukkiri ｜ つきっきり英検準１級 単語", "key": "unit3", "category": "Unit 03", "words": [{"en": "come down with", "ja": "病気にかかる", "id": 28}, {"en": "coordinate", "ja": "調整する", "id": 29}, {"en": "distinct", "ja": "明確に異なる", "id": 30}, {"en": "distinction", "ja": "区別・相違点", "id": 31}, {"en": "fatigue", "ja": "疲労", "id": 32}, {"en": "make it", "ja": "間に合う・成功する", "id": 33}, {"en": "organize", "ja": "企画する", "id": 34}, {"en": "pass on", "ja": "伝言などを伝える", "id": 35}, {"en": "shame", "ja": "残念なこと・恥", "id": 36}, {"en": "slight", "ja": "わずかな", "id": 37}, {"en": "slightly", "ja": "わずかに", "id": 38}, {"en": "symptom", "ja": "症状", "id": 39}, {"en": "transmit", "ja": "送信する", "id": 40}, {"en": "wear out", "ja": "疲れ果てさせる", "id": 41}]}, {"title": "Tukkiri ｜ つきっきり英検準１級 単語", "key": "unit4", "category": "Unit 04", "words": [{"en": "add up to", "ja": "合計で〜になる", "id": 42}, {"en": "afford", "ja": "余裕がある", "id": 43}, {"en": "compensate for", "ja": "損失を補う（２語）", "id": 44}, {"en": "compensation", "ja": "補償金", "id": 45}, {"en": "cut back on", "ja": "支出などを削る（b）", "id": 46}, {"en": "cut down on", "ja": "量を減らす（d）", "id": 47}, {"en": "expenditure", "ja": "支出額", "id": 48}, {"en": "expense", "ja": "費用", "id": 49}, {"en": "lessen", "ja": "減らす・弱める", "id": 50}, {"en": "make up for", "ja": "埋め合わせる（３語）", "id": 51}, {"en": "offset", "ja": "相殺する", "id": 52}, {"en": "reckon", "ja": "見積もる", "id": 53}, {"en": "suppose", "ja": "思う・仮定する", "id": 54}, {"en": "unexpected", "ja": "思いがけない", "id": 55}]}, {"title": "Tukkiri ｜ つきっきり英検準１級 単語", "key": "unit5", "category": "Unit 05", "words": [{"en": "burden", "ja": "負担", "id": 56}, {"en": "consider", "ja": "よく考える", "id": 57}, {"en": "considerable", "ja": "かなりの", "id": 58}, {"en": "considerate", "ja": "思いやりのある", "id": 59}, {"en": "consideration", "ja": "配慮・考慮", "id": 60}, {"en": "decline", "ja": "丁重に断る", "id": 61}, {"en": "domestic", "ja": "国内の・家庭の", "id": 62}, {"en": "domestically", "ja": "国内で", "id": 63}, {"en": "on behalf of", "ja": "代表して", "id": 64}, {"en": "on my behalf", "ja": "私に代わって", "id": 65}, {"en": "promotion", "ja": "昇進・促進", "id": 66}, {"en": "require", "ja": "必要とする", "id": 67}, {"en": "requirement", "ja": "必要条件", "id": 68}, {"en": "sacrifice", "ja": "犠牲", "id": 69}]}, {"title": "Tukkiri ｜ つきっきり英検準１級 単語", "key": "unit6", "category": "Unit 06", "words": [{"en": "big deal", "ja": "重大なこと", "id": 70}, {"en": "decent", "ja": "きちんとした", "id": 71}, {"en": "defect", "ja": "欠陥", "id": 72}, {"en": "drawback", "ja": "不利な点", "id": 73}, {"en": "flaw", "ja": "傷・ひび", "id": 74}, {"en": "impress", "ja": "感心させる", "id": 75}, {"en": "impressive", "ja": "印象的な", "id": 76}, {"en": "reasonable", "ja": "手頃な・妥当な", "id": 77}, {"en": "renovate", "ja": "改修する", "id": 78}, {"en": "renovation", "ja": "改修工事", "id": 79}, {"en": "shortcoming", "ja": "短所", "id": 80}, {"en": "so far", "ja": "これまでのところ", "id": 81}, {"en": "spacious", "ja": "広々とした", "id": 82}]}, {"title": "Tukkiri ｜ つきっきり英検準１級 単語", "key": "unit7", "category": "Unit 07", "words": [{"en": "adapt", "ja": "適応する", "id": 83}, {"en": "adjust", "ja": "調節する", "id": 84}, {"en": "applicable", "ja": "適用できる", "id": 85}, {"en": "applicant", "ja": "応募者", "id": 86}, {"en": "apply for", "ja": "申請する", "id": 87}, {"en": "dilemma", "ja": "板挟み", "id": 88}, {"en": "hasty", "ja": "性急な", "id": 89}, {"en": "hectic", "ja": "大忙しの", "id": 90}, {"en": "major", "ja": "専攻", "id": 91}, {"en": "premature", "ja": "時期尚早の", "id": 92}, {"en": "psychiatry", "ja": "精神医学", "id": 93}, {"en": "psychology", "ja": "心理学", "id": 94}, {"en": "scholarship", "ja": "奨学金", "id": 95}, {"en": "stick to", "ja": "原則などを守る", "id": 96}, {"en": "stick with", "ja": "最後までやり抜く", "id": 97}]}, {"title": "Tukkiri ｜ つきっきり英検準１級 単語", "key": "unit8", "category": "Unit 08", "words": [{"en": "CEO", "ja": "最高経営責任者", "id": 98}, {"en": "contract", "ja": "契約書", "id": 99}, {"en": "corporation", "ja": "株式会社・法人", "id": 100}, {"en": "detail", "ja": "詳細", "id": 101}, {"en": "draft", "ja": "下書き", "id": 102}, {"en": "emphasize", "ja": "強調する", "id": 103}, {"en": "enterprise", "ja": "事業・企業", "id": 104}, {"en": "executive", "ja": "幹部", "id": 105}, {"en": "firm", "ja": "会社・事務所", "id": 106}, {"en": "get down to", "ja": "本腰を入れて始める", "id": 107}, {"en": "highlight", "ja": "目立たせる", "id": 108}, {"en": "portfolio", "ja": "作品集", "id": 109}, {"en": "term", "ja": "用語・学期", "id": 110}, {"en": "treaty", "ja": "条約", "id": 111}]}, {"title": "Tukkiri ｜ つきっきり英検準１級 単語", "key": "unit9", "category": "Unit 09", "words": [{"en": "appoint", "ja": "任命する", "id": 112}, {"en": "assignment", "ja": "課題・任務", "id": 113}, {"en": "be grateful to", "ja": "感謝している", "id": 114}, {"en": "boost", "ja": "高める", "id": 115}, {"en": "capture", "ja": "捕らえる", "id": 116}, {"en": "enormous", "ja": "巨大な", "id": 117}, {"en": "expertise", "ja": "専門知識", "id": 118}, {"en": "opportune", "ja": "時機を得た", "id": 119}, {"en": "opportunity", "ja": "機会", "id": 120}, {"en": "regional", "ja": "地域の", "id": 121}, {"en": "relocate", "ja": "移転する", "id": 122}, {"en": "seize", "ja": "差し押さえる", "id": 123}, {"en": "transfer", "ja": "乗り換える・移す", "id": 124}]}, {"title": "Tukkiri ｜ つきっきり英検準１級 単語", "key": "unit10", "category": "Unit 10", "words": [{"en": "address", "ja": "取り組む", "id": 125}, {"en": "agricultural", "ja": "農業の", "id": 126}, {"en": "capability", "ja": "能力", "id": 127}, {"en": "chemical", "ja": "化学物質", "id": 128}, {"en": "cultivate", "ja": "栽培する・育む", "id": 129}, {"en": "curious", "ja": "好奇心の強い", "id": 130}, {"en": "get a hold of", "ja": "連絡を取る", "id": 131}, {"en": "imminent", "ja": "目前に迫った", "id": 132}, {"en": "issue", "ja": "論点・問題", "id": 133}, {"en": "likelihood", "ja": "見込み・確率", "id": 134}, {"en": "potential", "ja": "潜在能力", "id": 135}, {"en": "regarding", "ja": "関して", "id": 136}, {"en": "regardless of", "ja": "かかわらず", "id": 137}, {"en": "urgent", "ja": "緊急の", "id": 138}, {"en": "vital", "ja": "必要不可欠な", "id": 139}]}, {"title": "Tukkiri ｜ つきっきり英検準１級 単語", "key": "unit11", "category": "Unit 11", "words": [{"en": "accommodate", "ja": "収容する", "id": 140}, {"en": "atmosphere", "ja": "雰囲気・大気", "id": 141}, {"en": "authentic", "ja": "本場の・正真正銘の", "id": 142}, {"en": "deposit", "ja": "預かり金・手付金", "id": 143}, {"en": "exceed", "ja": "超過する", "id": 144}, {"en": "genuine", "ja": "心からの・本物の", "id": 145}, {"en": "incredible", "ja": "信じられない", "id": 146}, {"en": "luxurious", "ja": "豪華な", "id": 147}, {"en": "luxury", "ja": "ぜいたく品", "id": 148}, {"en": "prefer", "ja": "より好む", "id": 149}, {"en": "preference", "ja": "好み", "id": 150}, {"en": "reception", "ja": "受付・歓迎会", "id": 151}, {"en": "secure", "ja": "確保する", "id": 152}, {"en": "surpass", "ja": "上回る・まさる", "id": 153}]}, {"title": "Tukkiri ｜ つきっきり英検準１級 単語", "key": "unit12", "category": "Unit 12", "words": [{"en": "apprehension", "ja": "不安・懸念", "id": 154}, {"en": "concern", "ja": "関心事・心配", "id": 155}, {"en": "depend", "ja": "頼る・左右される", "id": 156}, {"en": "dependency", "ja": "依存", "id": 157}, {"en": "ensure", "ja": "確実にする", "id": 158}, {"en": "fragile", "ja": "壊れやすい", "id": 159}, {"en": "freight", "ja": "貨物", "id": 160}, {"en": "guarantee", "ja": "保証する・確約する", "id": 161}, {"en": "opt for", "ja": "選ぶ", "id": 162}, {"en": "opt out of", "ja": "参加を辞退する", "id": 163}, {"en": "option", "ja": "選択肢", "id": 164}, {"en": "shipment", "ja": "出荷・発送品", "id": 165}, {"en": "transportation", "ja": "交通手段・輸送", "id": 166}, {"en": "warrant", "ja": "正当化する", "id": 167}]}, {"title": "Tukkiri ｜ つきっきり英検準１級 単語", "key": "unit13", "category": "Unit 13", "words": [{"en": "access", "ja": "利用する手段", "id": 168}, {"en": "advanced", "ja": "上級の・高度な", "id": 169}, {"en": "annual", "ja": "年１回の", "id": 170}, {"en": "currency", "ja": "通貨", "id": 171}, {"en": "currently", "ja": "現在のところ", "id": 172}, {"en": "expire", "ja": "期限が切れる", "id": 173}, {"en": "exterminate", "ja": "駆除する", "id": 174}, {"en": "finance", "ja": "財務・金融", "id": 175}, {"en": "refund", "ja": "返金", "id": 176}, {"en": "renew", "ja": "更新する", "id": 177}, {"en": "status", "ja": "状態・地位", "id": 178}, {"en": "subscription", "ja": "定期購読", "id": 179}, {"en": "technically", "ja": "厳密に言えば", "id": 180}, {"en": "terminate", "ja": "終了させる", "id": 181}, {"en": "worth", "ja": "価値", "id": 182}]}, {"title": "Tukkiri ｜ つきっきり英検準１級 単語", "key": "unit14", "category": "Unit 14", "words": [{"en": "approximately", "ja": "おおよそ", "id": 183}, {"en": "brilliant", "ja": "才気あふれる", "id": 184}, {"en": "browse", "ja": "閲覧する", "id": 185}, {"en": "capacity", "ja": "容量・能力", "id": 186}, {"en": "feature", "ja": "特徴・機能", "id": 187}, {"en": "purpose", "ja": "目的", "id": 188}, {"en": "resolution", "ja": "解像度・決意", "id": 189}, {"en": "scan", "ja": "ざっと目を通す", "id": 190}, {"en": "significance", "ja": "意義・重要性", "id": 191}, {"en": "significant", "ja": "重大な", "id": 192}, {"en": "significantly", "ja": "著しく", "id": 193}, {"en": "storage", "ja": "保管・記憶容量", "id": 194}, {"en": "vivid", "ja": "鮮明な", "id": 195}]}, {"title": "Tukkiri ｜ つきっきり英検準１級 単語", "key": "unit15", "category": "Unit 15", "words": [{"en": "array", "ja": "ずらりと並んだもの", "id": 196}, {"en": "attractive", "ja": "魅力的な", "id": 197}, {"en": "budget", "ja": "予算", "id": 198}, {"en": "costly", "ja": "費用のかかる", "id": 199}, {"en": "enchant", "ja": "魅了する", "id": 200}, {"en": "enchanting", "ja": "うっとりさせるような", "id": 201}, {"en": "extraordinary", "ja": "並外れた", "id": 202}, {"en": "fee", "ja": "料金", "id": 203}, {"en": "outstanding", "ja": "際立って優れた", "id": 204}, {"en": "remarkable", "ja": "注目に値する", "id": 205}, {"en": "trek", "ja": "徒歩で旅をする", "id": 206}, {"en": "unforgettable", "ja": "忘れられない", "id": 207}]}, {"title": "Tukkiri ｜ つきっきり英検準１級 単語", "key": "unit16", "category": "Unit 16", "words": [{"en": "acquaint", "ja": "顔見知りにさせる", "id": 208}, {"en": "checkup", "ja": "健康診断", "id": 209}, {"en": "compulsory", "ja": "義務的な（c）", "id": 210}, {"en": "dormitory", "ja": "寮", "id": 211}, {"en": "facility", "ja": "施設・設備", "id": 212}, {"en": "familiarize", "ja": "慣れさせる", "id": 213}, {"en": "institution", "ja": "機関・制度", "id": 214}, {"en": "loiter", "ja": "うろつく", "id": 215}, {"en": "mandatory", "ja": "命令による（m）", "id": 216}, {"en": "participation", "ja": "参加", "id": 217}, {"en": "personnel", "ja": "職員・人事課", "id": 218}, {"en": "procedure", "ja": "手順", "id": 219}, {"en": "stroll", "ja": "散歩する", "id": 220}, {"en": "urge", "ja": "強く勧める", "id": 221}]}, {"title": "Tukkiri ｜ つきっきり英検準１級 単語", "key": "unit17", "category": "Unit 17", "words": [{"en": "beneficial", "ja": "有益な", "id": 222}, {"en": "benefit", "ja": "恩恵・手当", "id": 223}, {"en": "commute", "ja": "通勤・通学する", "id": 224}, {"en": "competitive", "ja": "競争力のある", "id": 225}, {"en": "flexible", "ja": "柔軟な", "id": 226}, {"en": "generosity", "ja": "気前のよさ", "id": 227}, {"en": "generous", "ja": "気前がよい", "id": 228}, {"en": "insurance", "ja": "保険", "id": 229}, {"en": "previous", "ja": "以前の", "id": 230}, {"en": "satellite", "ja": "人工衛星", "id": 231}, {"en": "up-and-coming", "ja": "将来有望な", "id": 232}, {"en": "venture", "ja": "冒険的な事業", "id": 233}]}, {"title": "Tukkiri ｜ つきっきり英検準１級 単語", "key": "unit18", "category": "Unit 18", "words": [{"en": "bargain", "ja": "買い得品", "id": 234}, {"en": "breathtaking", "ja": "息をのむような", "id": 235}, {"en": "contemporary", "ja": "同時代の", "id": 236}, {"en": "gorgeous", "ja": "華やかな", "id": 237}, {"en": "infant", "ja": "乳児", "id": 238}, {"en": "modern", "ja": "近代の・現代の", "id": 239}, {"en": "modernization", "ja": "近代化", "id": 240}, {"en": "overlook", "ja": "見渡す・見落とす", "id": 241}, {"en": "serene", "ja": "平静な", "id": 242}, {"en": "spectacular", "ja": "壮観な", "id": 243}, {"en": "tranquil", "ja": "静かで穏やかな", "id": 244}]}, {"title": "Tukkiri ｜ つきっきり英検準１級 単語", "key": "unit19", "category": "Unit 19", "words": [{"en": "alternative", "ja": "代案・代わりの", "id": 245}, {"en": "alternatively", "ja": "あるいは・代わりに", "id": 246}, {"en": "consume", "ja": "消費する", "id": 247}, {"en": "consumer", "ja": "消費者", "id": 248}, {"en": "inventory", "ja": "在庫・目録", "id": 249}, {"en": "launch", "ja": "発売する・開始する", "id": 250}, {"en": "manufacture", "ja": "製造", "id": 251}, {"en": "manufacturer", "ja": "製造業者", "id": 252}, {"en": "massive", "ja": "大規模な", "id": 253}, {"en": "prediction", "ja": "予測", "id": 254}, {"en": "premonition", "ja": "悪い予感", "id": 255}, {"en": "temporarily", "ja": "一時的に", "id": 256}, {"en": "temporary", "ja": "一時的な", "id": 257}, {"en": "warehouse", "ja": "倉庫", "id": 258}]}, {"title": "Tukkiri ｜ つきっきり英検準１級 単語", "key": "unit20", "category": "Unit 20", "words": [{"en": "apology", "ja": "謝罪", "id": 259}, {"en": "check through", "ja": "一通り確認する", "id": 260}, {"en": "compliment", "ja": "褒め言葉", "id": 261}, {"en": "complimentary", "ja": "無料の", "id": 262}, {"en": "faulty", "ja": "欠陥のある", "id": 263}, {"en": "gratitude", "ja": "感謝の気持ち", "id": 264}, {"en": "inspect", "ja": "検査する", "id": 265}, {"en": "prestige", "ja": "威信・名声", "id": 266}, {"en": "prompt", "ja": "迅速な", "id": 267}, {"en": "promptly", "ja": "迅速に", "id": 268}, {"en": "replacement", "ja": "交換品・交代", "id": 269}, {"en": "reputation", "ja": "評判", "id": 270}, {"en": "scrutinize", "ja": "精査する", "id": 271}, {"en": "token", "ja": "しるし・記念品", "id": 272}]}, {"title": "Tukkiri ｜ つきっきり英検準１級 単語", "key": "unit21", "category": "Unit 21", "words": [{"en": "application", "ja": "申請書・適用", "id": 273}, {"en": "bid", "ja": "入札する", "id": 274}, {"en": "brush up on", "ja": "磨き直す", "id": 275}, {"en": "bureau", "ja": "局・事務所", "id": 276}, {"en": "confident", "ja": "自信のある", "id": 277}, {"en": "flawless", "ja": "完璧な", "id": 278}, {"en": "forthcoming", "ja": "近く公表される", "id": 279}, {"en": "immigrant", "ja": "移民", "id": 280}, {"en": "immigration", "ja": "入国管理・移住", "id": 281}, {"en": "install", "ja": "設置する", "id": 282}, {"en": "installment", "ja": "分割払いの１回分", "id": 283}, {"en": "pull off", "ja": "難事をやり遂げる", "id": 284}, {"en": "respectively", "ja": "それぞれ順に", "id": 285}, {"en": "run through", "ja": "ざっと確認する", "id": 286}, {"en": "spot", "ja": "場所・見つける", "id": 287}, {"en": "upcoming", "ja": "今度の・間近の", "id": 288}]}, {"title": "Tukkiri ｜ つきっきり英検準１級 単語", "key": "unit22", "category": "Unit 22", "words": [{"en": "along with", "ja": "一緒に・加えて", "id": 289}, {"en": "assistance", "ja": "支援", "id": 290}, {"en": "commemorate", "ja": "記念する", "id": 291}, {"en": "donate", "ja": "寄付する", "id": 292}, {"en": "donation", "ja": "寄付金", "id": 293}, {"en": "experienced", "ja": "経験豊かな", "id": 294}, {"en": "instruction", "ja": "指示・指導", "id": 295}, {"en": "instructor", "ja": "講師", "id": 296}, {"en": "loyal", "ja": "忠実な", "id": 297}, {"en": "loyalty", "ja": "忠誠心", "id": 298}, {"en": "occasion", "ja": "行事・機会", "id": 299}, {"en": "pass up", "ja": "機会を見送る", "id": 300}, {"en": "purchase", "ja": "購入する", "id": 301}]}, {"title": "Tukkiri ｜ つきっきり英検準１級 単語", "key": "unit23", "category": "Unit 23", "words": [{"en": "botanical", "ja": "植物の", "id": 302}, {"en": "creature", "ja": "生き物", "id": 303}, {"en": "diverse", "ja": "多様な", "id": 304}, {"en": "eventually", "ja": "やがて・ついに", "id": 305}, {"en": "evolve", "ja": "進化する", "id": 306}, {"en": "explore", "ja": "探検する", "id": 307}, {"en": "fascinating", "ja": "興味をそそる", "id": 308}, {"en": "flourish", "ja": "栄える", "id": 309}, {"en": "fossil", "ja": "化石", "id": 310}, {"en": "maritime", "ja": "海事の", "id": 311}, {"en": "organism", "ja": "有機体・生物", "id": 312}, {"en": "roam", "ja": "歩き回る", "id": 313}, {"en": "ultimately", "ja": "最終的には", "id": 314}]}, {"title": "Tukkiri ｜ つきっきり英検準１級 単語", "key": "unit24", "category": "Unit 24", "words": [{"en": "approach", "ja": "近づく", "id": 315}, {"en": "attendant", "ja": "案内係", "id": 316}, {"en": "attendee", "ja": "参加者", "id": 317}, {"en": "call off", "ja": "中止する", "id": 318}, {"en": "dictate", "ja": "命令する・決定づける", "id": 319}, {"en": "due", "ja": "期限が来ている", "id": 320}, {"en": "due to", "ja": "原因で", "id": 321}, {"en": "extremely", "ja": "極めて", "id": 322}, {"en": "pose", "ja": "提起する", "id": 323}, {"en": "predict", "ja": "予測する", "id": 324}, {"en": "reassure", "ja": "安心させる", "id": 325}, {"en": "valid", "ja": "有効な", "id": 326}, {"en": "validation", "ja": "確認・承認", "id": 327}, {"en": "worsen", "ja": "悪化する", "id": 328}]}, {"title": "Tukkiri ｜ つきっきり英検準１級 単語", "key": "unit25", "category": "Unit 25", "words": [{"en": "activate", "ja": "作動させる", "id": 329}, {"en": "be reluctant to do", "ja": "するのをためらう", "id": 330}, {"en": "catch up on", "ja": "遅れを取り戻す", "id": 331}, {"en": "enliven", "ja": "活気づける", "id": 332}, {"en": "inspire", "ja": "鼓舞する", "id": 333}, {"en": "interact", "ja": "交流する", "id": 334}, {"en": "interaction", "ja": "交流・相互作用", "id": 335}, {"en": "invaluable", "ja": "極めて貴重な", "id": 336}, {"en": "loosen up", "ja": "打ち解ける", "id": 337}, {"en": "miss out on", "ja": "機会を逃す", "id": 338}, {"en": "outgoing", "ja": "社交的な", "id": 339}, {"en": "reluctant", "ja": "気が進まない", "id": 340}, {"en": "reunion", "ja": "同窓会・再会", "id": 341}, {"en": "venue", "ja": "会場", "id": 342}]}, {"title": "Tukkiri ｜ つきっきり英検準１級 単語", "key": "unit26", "category": "Unit 26", "words": [{"en": "acknowledge", "ja": "認める", "id": 343}, {"en": "boom", "ja": "好況・急成長", "id": 344}, {"en": "contribute to", "ja": "貢献する", "id": 345}, {"en": "contribution", "ja": "貢献・寄付金", "id": 346}, {"en": "expand", "ja": "拡大する", "id": 347}, {"en": "fierce", "ja": "激しい・どう猛な", "id": 348}, {"en": "generate", "ja": "生み出す", "id": 349}, {"en": "innovate", "ja": "革新する", "id": 350}, {"en": "innovation", "ja": "革新", "id": 351}, {"en": "invest", "ja": "投資する", "id": 352}, {"en": "investment", "ja": "投資", "id": 353}, {"en": "operational", "ja": "稼働できる", "id": 354}, {"en": "pay off", "ja": "報われる・完済する", "id": 355}, {"en": "productivity", "ja": "生産性", "id": 356}, {"en": "profit", "ja": "利益", "id": 357}, {"en": "reveal", "ja": "明らかにする", "id": 358}, {"en": "revenue", "ja": "売上高・歳入", "id": 359}]}, {"title": "Tukkiri ｜ つきっきり英検準１級 単語", "key": "unit27", "category": "Unit 27", "words": [{"en": "abandon", "ja": "放棄する", "id": 360}, {"en": "colleague", "ja": "同僚", "id": 361}, {"en": "come up with", "ja": "思いつく", "id": 362}, {"en": "criticism", "ja": "批判・批評", "id": 363}, {"en": "discourage", "ja": "思いとどまらせる", "id": 364}, {"en": "encounter", "ja": "遭遇する", "id": 365}, {"en": "heed", "ja": "忠告を聞き入れる", "id": 366}, {"en": "implement", "ja": "実行する", "id": 367}, {"en": "impractical", "ja": "非現実的な", "id": 368}, {"en": "improvement", "ja": "改善", "id": 369}, {"en": "meet with", "ja": "批判などを受ける", "id": 370}, {"en": "oppose", "ja": "反対する", "id": 371}, {"en": "put forth", "ja": "案を提示する（fo…th）", "id": 372}, {"en": "put forward", "ja": "提案する（fo…d）", "id": 373}, {"en": "refinement", "ja": "洗練・改良点", "id": 374}]}, {"title": "Tukkiri ｜ つきっきり英検準１級 単語", "key": "unit28", "category": "Unit 28", "words": [{"en": "alert", "ja": "油断のない", "id": 375}, {"en": "combat", "ja": "戦う・撲滅を図る", "id": 376}, {"en": "confine", "ja": "限定する・閉じ込める", "id": 377}, {"en": "cooperation", "ja": "協力", "id": 378}, {"en": "cooperative", "ja": "協力的な", "id": 379}, {"en": "infect", "ja": "感染させる", "id": 380}, {"en": "infection", "ja": "感染", "id": 381}, {"en": "measure", "ja": "措置・対策", "id": 382}, {"en": "minimal", "ja": "最小限の", "id": 383}, {"en": "minimize", "ja": "最小限にする", "id": 384}, {"en": "on alert", "ja": "警戒中で", "id": 385}, {"en": "outbreak", "ja": "突発・発生", "id": 386}, {"en": "tackle", "ja": "取り組む", "id": 387}, {"en": "vigorous", "ja": "活力のある", "id": 388}, {"en": "vigorously", "ja": "精力的に", "id": 389}, {"en": "virus", "ja": "ウイルス", "id": 390}]}, {"title": "Tukkiri ｜ つきっきり英検準１級 単語", "key": "unit29", "category": "Unit 29", "words": [{"en": "anarchic", "ja": "無秩序な", "id": 391}, {"en": "anarchy", "ja": "無政府状態", "id": 392}, {"en": "ban", "ja": "禁止する", "id": 393}, {"en": "descend", "ja": "降下する", "id": 394}, {"en": "descend on", "ja": "大勢で押しかける", "id": 395}, {"en": "descent", "ja": "下降・下り坂", "id": 396}, {"en": "frenzied", "ja": "熱狂した", "id": 397}, {"en": "frenzy", "ja": "狂乱", "id": 398}, {"en": "hurl", "ja": "投げつける", "id": 399}, {"en": "originate", "ja": "由来する", "id": 400}, {"en": "participant", "ja": "参加者", "id": 401}, {"en": "participate", "ja": "参加する", "id": 402}, {"en": "religious", "ja": "宗教上の", "id": 403}, {"en": "ripe", "ja": "熟した", "id": 404}, {"en": "sanction", "ja": "認可・制裁", "id": 405}, {"en": "supposedly", "ja": "一般に言われるには", "id": 406}]}, {"title": "Tukkiri ｜ つきっきり英検準１級 単語", "key": "unit30", "category": "Unit 30", "words": [{"en": "arise", "ja": "起こる", "id": 407}, {"en": "constantly", "ja": "絶えず", "id": 408}, {"en": "constraint", "ja": "制約", "id": 409}, {"en": "cue", "ja": "合図・きっかけ", "id": 410}, {"en": "downside", "ja": "不利な側面", "id": 411}, {"en": "for all", "ja": "にもかかわらず", "id": 412}, {"en": "frustrating", "ja": "いらいらさせる", "id": 413}, {"en": "halt", "ja": "停止させる", "id": 414}, {"en": "immediate", "ja": "即座の", "id": 415}, {"en": "immediately", "ja": "即座に", "id": 416}, {"en": "multiple", "ja": "複数の", "id": 417}, {"en": "obvious", "ja": "明らかな", "id": 418}, {"en": "subtle", "ja": "微妙な", "id": 419}, {"en": "update", "ja": "更新する", "id": 420}, {"en": "virtual", "ja": "仮想の", "id": 421}, {"en": "virtually", "ja": "ほとんど・事実上", "id": 422}]}, {"title": "Tukkiri ｜ つきっきり英検準１級 単語", "key": "unit31", "category": "Unit 31", "words": [{"en": "ancestor", "ja": "祖先", "id": 423}, {"en": "behavior", "ja": "行動", "id": 424}, {"en": "behavioral", "ja": "行動の", "id": 425}, {"en": "coexist", "ja": "共存する", "id": 426}, {"en": "domestication", "ja": "家畜化", "id": 427}, {"en": "gradual", "ja": "徐々の・緩やかな", "id": 428}, {"en": "grain", "ja": "穀物", "id": 429}, {"en": "inherent", "ja": "固有の", "id": 430}, {"en": "instinct", "ja": "本能", "id": 431}, {"en": "offspring", "ja": "子孫・子ども", "id": 432}, {"en": "prey", "ja": "えじき", "id": 433}, {"en": "proximity", "ja": "近さ", "id": 434}, {"en": "rodent", "ja": "げっ歯類", "id": 435}, {"en": "roughly", "ja": "おおよそ・乱暴に", "id": 436}, {"en": "settlement", "ja": "集落・合意", "id": 437}, {"en": "tame", "ja": "飼い慣らされた", "id": 438}]}, {"title": "Tukkiri ｜ つきっきり英検準１級 単語", "key": "unit32", "category": "Unit 32", "words": [{"en": "awareness", "ja": "意識・自覚", "id": 439}, {"en": "characteristic", "ja": "特徴", "id": 440}, {"en": "confirm", "ja": "確認する", "id": 441}, {"en": "gaze", "ja": "じっと見る", "id": 442}, {"en": "intelligence", "ja": "知能", "id": 443}, {"en": "intelligent", "ja": "賢い", "id": 444}, {"en": "keen", "ja": "鋭い・熱心な", "id": 445}, {"en": "precise", "ja": "正確な", "id": 446}, {"en": "recognition", "ja": "識別・承認", "id": 447}, {"en": "recognize", "ja": "見分ける", "id": 448}, {"en": "sensitive", "ja": "敏感な", "id": 449}, {"en": "slaughter", "ja": "虐殺する・食肉用に殺す", "id": 450}, {"en": "trait", "ja": "性質・特性", "id": 451}, {"en": "turn out", "ja": "判明する", "id": 452}]}, {"title": "Tukkiri ｜ つきっきり英検準１級 単語", "key": "unit33", "category": "Unit 33", "words": [{"en": "accomplishment", "ja": "業績・成就", "id": 453}, {"en": "compete", "ja": "競う", "id": 454}, {"en": "completion", "ja": "完成", "id": 455}, {"en": "dehydration", "ja": "脱水症状", "id": 456}, {"en": "endure", "ja": "耐える", "id": 457}, {"en": "inclusion", "ja": "包含・含めること", "id": 458}, {"en": "intense", "ja": "激しい", "id": 459}, {"en": "perception", "ja": "知覚・認識", "id": 460}, {"en": "prohibit", "ja": "禁止する", "id": 461}, {"en": "shatter", "ja": "粉々に砕く", "id": 462}, {"en": "sneak", "ja": "こっそり動く", "id": 463}, {"en": "subsequent", "ja": "それに続く", "id": 464}, {"en": "subsequently", "ja": "その後", "id": 465}, {"en": "unfit", "ja": "適さない", "id": 466}]}, {"title": "Tukkiri ｜ つきっきり英検準１級 単語", "key": "unit34", "category": "Unit 34", "words": [{"en": "correspond", "ja": "文通する・一致する", "id": 467}, {"en": "correspondence", "ja": "通信・一致", "id": 468}, {"en": "correspondent", "ja": "特派員", "id": 469}, {"en": "corresponding", "ja": "対応する（形）", "id": 470}, {"en": "demanding", "ja": "要求の多い・きつい", "id": 471}, {"en": "demonstrate", "ja": "実演する・証明する", "id": 472}, {"en": "illustrate", "ja": "例を挙げて説明する", "id": 473}, {"en": "incorporate", "ja": "取り入れる", "id": 474}, {"en": "initiative", "ja": "主導権・新たな試み", "id": 475}, {"en": "routine", "ja": "日課", "id": 476}, {"en": "routinely", "ja": "いつものように", "id": 477}, {"en": "staircase", "ja": "階段", "id": 478}, {"en": "strenuous", "ja": "体力を要する", "id": 479}, {"en": "tedious", "ja": "単調で退屈な", "id": 480}, {"en": "transform", "ja": "一変させる", "id": 481}]}, {"title": "Tukkiri ｜ つきっきり英検準１級 単語", "key": "unit35", "category": "Unit 35", "words": [{"en": "adolescent", "ja": "思春期の人", "id": 482}, {"en": "arrest", "ja": "逮捕する", "id": 483}, {"en": "beat out", "ja": "打ち負かす", "id": 484}, {"en": "bully", "ja": "いじめる", "id": 485}, {"en": "bullying", "ja": "いじめ", "id": 486}, {"en": "circumstance", "ja": "事情・状況", "id": 487}, {"en": "essential", "ja": "本質的な", "id": 488}, {"en": "external", "ja": "外部の", "id": 489}, {"en": "identify", "ja": "特定する", "id": 490}, {"en": "indispensable", "ja": "欠かせない", "id": 491}, {"en": "navigate", "ja": "困難を切り抜ける", "id": 492}, {"en": "pressing", "ja": "切迫した", "id": 493}, {"en": "promising", "ja": "有望な", "id": 494}, {"en": "reduction", "ja": "削減", "id": 495}, {"en": "susceptible", "ja": "影響を受けやすい", "id": 496}]}, {"title": "Tukkiri ｜ つきっきり英検準１級 単語", "key": "unit36", "category": "Unit 36", "words": [{"en": "aquatic", "ja": "水生の", "id": 497}, {"en": "biodegradable", "ja": "生分解性の", "id": 498}, {"en": "call for", "ja": "要求する", "id": 499}, {"en": "conservation", "ja": "自然保護", "id": 500}, {"en": "conserve", "ja": "保護する・節約する", "id": 501}, {"en": "decompose", "ja": "分解する", "id": 502}, {"en": "dedicate", "ja": "ささげる", "id": 503}, {"en": "dedicated", "ja": "献身的な", "id": 504}, {"en": "degrade", "ja": "質を低下させる", "id": 505}, {"en": "endanger", "ja": "危険にさらす", "id": 506}, {"en": "entangle", "ja": "絡ませる", "id": 507}, {"en": "extinction", "ja": "絶滅", "id": 508}, {"en": "fatal", "ja": "致命的な", "id": 509}, {"en": "ingest", "ja": "摂取する", "id": 510}, {"en": "pollutant", "ja": "汚染物質", "id": 511}, {"en": "species", "ja": "種（生物）", "id": 512}]}, {"title": "Tukkiri ｜ つきっきり英検準１級 単語", "key": "unit37", "category": "Unit 37", "words": [{"en": "associate", "ja": "関連づける", "id": 513}, {"en": "contagious", "ja": "伝染性の", "id": 514}, {"en": "crucial", "ja": "決定的に重要な", "id": 515}, {"en": "curiously", "ja": "不思議なことに", "id": 516}, {"en": "devastating", "ja": "壊滅的な", "id": 517}, {"en": "disease", "ja": "病気", "id": 518}, {"en": "expose", "ja": "さらす・暴露する", "id": 519}, {"en": "groundbreaking", "ja": "画期的な", "id": 520}, {"en": "hypothesize", "ja": "仮説を立てる", "id": 521}, {"en": "immune", "ja": "免疫のある", "id": 522}, {"en": "incredibly", "ja": "信じられないほど", "id": 523}, {"en": "inject", "ja": "注射する", "id": 524}, {"en": "physician", "ja": "医師", "id": 525}, {"en": "vaccine", "ja": "ワクチン", "id": 526}, {"en": "viral", "ja": "ウイルス性の", "id": 527}]}, {"title": "Tukkiri ｜ つきっきり英検準１級 単語", "key": "unit38", "category": "Unit 38", "words": [{"en": "accumulate", "ja": "蓄積する", "id": 528}, {"en": "analytical", "ja": "分析的な", "id": 529}, {"en": "analyze", "ja": "分析する", "id": 530}, {"en": "conclude", "ja": "結論を下す", "id": 531}, {"en": "contrast", "ja": "対照・差異", "id": 532}, {"en": "creative", "ja": "創造的な", "id": 533}, {"en": "creativity", "ja": "創造性", "id": 534}, {"en": "disprove", "ja": "誤りを証明する", "id": 535}, {"en": "inaccurate", "ja": "不正確な", "id": 536}, {"en": "intuitive", "ja": "直感的な", "id": 537}, {"en": "intuitively", "ja": "直感的に", "id": 538}, {"en": "notion", "ja": "概念", "id": 539}, {"en": "specific", "ja": "特定の・明確な", "id": 540}, {"en": "widespread", "ja": "広範囲に及ぶ", "id": 541}, {"en": "wisdom", "ja": "知恵", "id": 542}]}, {"title": "Tukkiri ｜ つきっきり英検準１級 単語", "key": "unit39", "category": "Unit 39", "words": [{"en": "assess", "ja": "評価する", "id": 543}, {"en": "citrus", "ja": "かんきつ類", "id": 544}, {"en": "desperate", "ja": "必死の", "id": 545}, {"en": "detect", "ja": "検知する", "id": 546}, {"en": "detection", "ja": "検知・発見", "id": 547}, {"en": "efficient", "ja": "効率的な", "id": 548}, {"en": "envision", "ja": "思い描く", "id": 549}, {"en": "molecular", "ja": "分子の", "id": 550}, {"en": "reliable", "ja": "信頼できる", "id": 551}, {"en": "sniff", "ja": "においをかぐ", "id": 552}, {"en": "sophisticated", "ja": "洗練された・精巧な", "id": 553}, {"en": "substantial", "ja": "かなりの・相当な", "id": 554}, {"en": "substantially", "ja": "かなり・実質的に", "id": 555}, {"en": "turn to", "ja": "頼る", "id": 556}, {"en": "unreliable", "ja": "信頼できない", "id": 557}, {"en": "vast", "ja": "広大な", "id": 558}]}, {"title": "Tukkiri ｜ つきっきり英検準１級 単語", "key": "unit40", "category": "Unit 40", "words": [{"en": "abnormal", "ja": "異常な", "id": 559}, {"en": "alter", "ja": "変える・変わる", "id": 560}, {"en": "disorder", "ja": "障害・混乱", "id": 561}, {"en": "eliminate", "ja": "取り除く", "id": 562}, {"en": "function", "ja": "機能する", "id": 563}, {"en": "gene", "ja": "遺伝子", "id": 564}, {"en": "genetic", "ja": "遺伝子の", "id": 565}, {"en": "hereditary", "ja": "遺伝的な・世襲の", "id": 566}, {"en": "modify", "ja": "修正する", "id": 567}, {"en": "numerous", "ja": "数多くの", "id": 568}, {"en": "problematic", "ja": "問題のある", "id": 569}, {"en": "range from A to B", "ja": "AからBにわたる", "id": 570}, {"en": "sequel", "ja": "続編", "id": 571}, {"en": "sequence", "ja": "一連のもの・順序", "id": 572}, {"en": "thus", "ja": "したがって", "id": 573}]}]</script>
+<script>
+(() => {
+  'use strict';
+  const LESSONS = JSON.parse(document.getElementById('lessonData').textContent);
+  const $ = id => document.getElementById(id);
+  const letters = ['A', 'B', 'C', 'D'];
+  $('mode').onchange=()=>chooseLesson(lesson.key);
+const conflicts = [['put forward','put forth'],['tear down','demolish'],['compensate for','make up for','offset'],['cut back on','cut down on','lessen'],['mandatory','compulsory'],['eventually','ultimately'],['drawback','shortcoming','defect','flaw'],['adapt','adjust'],['firm','corporation','enterprise'],['authentic','genuine'],['exceed','surpass'],['warrant','ensure','guarantee'],['upcoming','forthcoming'],['trait','characteristic'],['serene','tranquil'],['alter','modify'],['recognition','awareness'],['hasty','premature'],['stick to','stick with'],['extraordinary','outstanding','remarkable'],['enchanting','attractive'],['improvement','refinement'],['inspect','scrutinize','check through'],['reputation','prestige'],
+    ['enter','join','attend'], ['blame','charge'], ['describe','explain','mention','deliver'],
+    ['respect','admire','praise'], ['permit','allow','forgive'], ['claim','demand'],
+    ['bill','fare','rate'], ['comfortable','familiar'], ['silly','stupid','trivial'],
+    ['bare','naked','empty'], ['certain','positive'], ['proper','reasonable'],
+    ['precious','worth'], ['firm','solid'], ['common','plain']
+  ];
+  let lesson = LESSONS[0];
+  let state = 'idle', questions = [], index = 0, score = 0, total = 20;
+  let timer = null, advanceTimer = null, toastTimer = null, deadline = 0, limit = 150;
+  let run = 0, locked = true, missed = [], reviewMode = false, record;
+  let audioContext = null;
+  const memory = {};
+
+  function shuffle(items) {
+    const a = items.slice();
+    for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+    return a;
+  }
+  function dayStamp(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+  function key(){return 'tsuki_pre1_v1_'+lesson.key+$('mode').selectedIndex;}
+  function readRecord(){
+    let value;
+    try {value=JSON.parse(localStorage.getItem(key()) || 'null');} catch (_) {}
+    if(!value || typeof value !== 'object' || Array.isArray(value)) value=memory[key()] || {};
+    const best=Number.isFinite(value.best)?Math.min(lesson.words.length,Math.max(0,value.best)):null;
+    return {best, attempts:Number.isFinite(value.attempts)?Math.max(0,value.attempts):0,
+      date:dayStamp(), rewards:value.date===dayStamp() && Number.isFinite(value.rewards)?Math.max(0,value.rewards):0};
+  }
+  function saveRecord(){memory[key()]={...record};try{localStorage.setItem(key(),JSON.stringify(record));}catch(_) {}}
+  function updateRecordUI(){
+    $('rewardCount').textContent=record.rewards;
+    $('bestScore').textContent=record.best===null?'—':record.best+' / '+lesson.words.length;
+    $('attemptCount').textContent=record.attempts;
+  }
+  function formatTime(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+  function toast(message){clearTimeout(toastTimer);$('toast').textContent=message;$('toast').classList.add('show');toastTimer=setTimeout(()=>$('toast').classList.remove('show'),1100);}
+  function stop(){clearInterval(timer);clearTimeout(advanceTimer);timer=null;advanceTimer=null;run++;}
+  function controls(isPlaying){
+    $('startBtn').disabled=isPlaying;
+    $('restartBtn').disabled=!isPlaying && state==='idle';
+    $('timeSetting').disabled=isPlaying;$('mode').disabled=isPlaying;
+    if($('lessonSelect')) $('lessonSelect').disabled=isPlaying;
+    document.querySelectorAll('.lesson-card').forEach(b=>b.disabled=isPlaying);
+  }
+  function setBear(mode){
+    $('bear').classList.remove('dance');$('bigWin').hidden=true;
+    const modes={idle:['🐻','Waiting','全問にチャレンジしよう！'],playing:['🐻‍❄️','Go!','落ち着いて、一問ずつ！'],win:['🐻🎉','Dancing!','最後までよく頑張ったね！'],fail:['🐻💦','Try again','復習して、もう一度チャレンジ！']};
+    const a=modes[mode];$('bear').textContent=a[0];$('bearStatus').textContent=a[1];$('bearMessage').textContent=a[2];
+    if(mode==='win'){$('bear').classList.add('dance');$('bigWin').hidden=false;}
+  }
+  function unlockAudio(){
+    if(!$('soundSetting').checked)return;
+    try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;if(!audioContext)audioContext=new C();const p=audioContext.resume();if(p&&p.catch)p.catch(()=>{});}catch(_){}
+  }
+  function playWinSound(){
+    if(!$('soundSetting').checked || !audioContext)return;
+    try{const now=audioContext.currentTime;[523.25,659.25,783.99,1046.5].forEach((freq,i)=>{
+      const o=audioContext.createOscillator(),g=audioContext.createGain(),t=now+i*.13;
+      o.type='sine';o.frequency.value=freq;o.connect(g);g.connect(audioContext.destination);
+      g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.15,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.12);o.start(t);o.stop(t+.13);
+    });}catch(_){}
+  }
+  function similar(a,b){return conflicts.some(group=>group.includes(a.en)&&group.includes(b.en));}
+  function buildQuestions(words){
+    const sequence=shuffle(words), n=sequence.length;
+    const dirs=shuffle(Array.from({length:n},(_,i)=>i<Math.ceil(n/2)?'JP2EN':'EN2JP'));
+    const positions=shuffle(Array.from({length:n},(_,i)=>i%4));
+    return sequence.map((w,i)=>{
+      const mode=$('mode').selectedIndex,dir=mode===0?dirs[i]:mode===1?'EN2JP':'JP2EN',field=dir==='JP2EN'?'en':'ja',answer=w[field];
+      const seen=new Set([answer]);
+      const candidates=shuffle(lesson.words.filter(x=>x.id!==w.id&&!similar(w,x)));
+      const wrongs=[];
+      for(const x of candidates){if(!seen.has(x[field])){seen.add(x[field]);wrongs.push(x[field]);if(wrongs.length===3)break;}}
+      if(wrongs.length!==3)throw new Error('選択肢を作れませんでした。');
+      const options=wrongs.slice();options.splice(positions[i],0,answer);
+      return {word:w,dir,prompt:dir==='JP2EN'?w.ja:w.en,answer,options,position:positions[i]};
+    });
+  }
+  function updateProgress(answered){
+    $('progress').style.width=(answered/total*100)+'%';
+    $('progressWrap').setAttribute('aria-valuemax',String(total));$('progressWrap').setAttribute('aria-valuenow',String(answered));
+    $('score').textContent=score;$('total').textContent=total;
+  }
+  function renderQuestion(){
+    if(state!=='playing')return;
+    const q=questions[index];locked=false;
+    $('qCounter').textContent='Q '+(index+1)+' / '+total;
+    $('wordNumber').textContent='No. '+String(q.word.id).padStart(3,'0');
+    $('qText').textContent=q.prompt;
+    $('dirTag').textContent=q.dir==='JP2EN'?'🇯🇵 → 🇺🇸 日本語→英語':'🇺🇸 → 🇯🇵 英語→日本語';
+    $('statusText').textContent='正しい答えを選んでね。';$('choices').replaceChildren();
+    if($('mode').selectedIndex>=3){
+const form=document.createElement('form');form.style='grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap';
+form.innerHTML='<input aria-label="英語の答え" autocomplete="off" autocapitalize="off" spellcheck="false" style="min-width:130px;flex:1;border-radius:12px;padding:12px;font-size:18px;color:#152745;background:white"><button class="btn">答える</button>';
+const input=form.firstChild;
+$('statusText').textContent=$('mode').selectedIndex===3?'ヒント　'+q.answer.replace(/\b([a-z])[a-z]*/gi,w=>w[0]+'_'.repeat(w.length-1)):'英語で入力してください';
+const norm=x=>x.normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ');
+form.onsubmit=e=>{e.preventDefault();if(locked)return;input.disabled=true;pick(norm(input.value)===norm(q.answer)?q.position:-1)};
+$('choices').append(form);input.focus();return}
+q.options.forEach((opt,i)=>{
+      const b=document.createElement('button');b.type='button';b.className='choice';b.dataset.option=String(i);
+      const label=document.createElement('span');label.className='choice-label';label.textContent=letters[i];
+      const content=document.createElement('span');content.textContent=opt;b.append(label,content);
+      b.setAttribute('aria-label',letters[i]+': '+opt);b.addEventListener('click',()=>pick(i));$('choices').appendChild(b);
+    });
+  }
+  function tick(){
+    if(state!=='playing')return false;
+    const remaining=Math.max(0,Math.ceil((deadline-performance.now())/1000));
+    $('time').textContent=formatTime(remaining);$('time').classList.toggle('time-low',remaining<=30);
+    if(!remaining){finish(false);return false;}return true;
+  }
+  function pick(option){
+    if(state!=='playing'||locked)return;
+    if(!tick())return;
+    locked=true;const q=questions[index],correct=option===q.position;
+    const buttons=Array.from($('choices').querySelectorAll('.choice'));
+    buttons.forEach((b,i)=>{
+      b.disabled=true;
+      if(i===q.position){b.classList.add('good');const mark=document.createElement('span');mark.className='choice-mark';mark.textContent='✓';b.appendChild(mark);}
+      if(i===option&&!correct){b.classList.add('bad');const mark=document.createElement('span');mark.className='choice-mark';mark.textContent='×';b.appendChild(mark);}
+    });
+    if(correct){score++;$('statusText').textContent='✓ 正解！ '+q.word.en+' → '+q.word.ja;}
+    else{missed.push({word:q.word,reason:'間違えた単語'});$('statusText').textContent='× 正解は '+q.answer;}
+    index++;updateProgress(index);
+    if(index===total){finish(true);return;}
+    const token=run;advanceTimer=setTimeout(()=>{advanceTimer=null;if(token===run&&state==='playing'&&tick())renderQuestion();},correct?650:1500);
+  }
+  function renderMissed(){
+    $('missedList').replaceChildren();$('missedCard').hidden=!missed.length;
+    $('missedCount').textContent=missed.length+'語';
+    missed.forEach(entry=>{
+      const row=document.createElement('div');row.className='missed-item';
+      const word=document.createElement('strong');word.textContent=String(entry.word.id).padStart(3,'0')+' '+entry.word.en;
+      const meaning=document.createElement('div');meaning.textContent=entry.word.ja;
+      const note=document.createElement('span');note.textContent=entry.reason;row.append(word,meaning,note);$('missedList').appendChild(row);
+    });
+  }
+  function finish(completed){
+    if(state!=='playing')return;
+    $('choices').replaceChildren();const timeLeft=deadline-performance.now();state='finished';locked=true;stop();
+    $('choices').querySelectorAll('button').forEach(b=>b.disabled=true);
+    if(!completed){questions.slice(index).forEach(q=>missed.push({word:q.word,reason:'時間内に答えられなかった単語'}));}
+    const success=completed&&timeLeft>0;
+    $('qCounter').textContent='回答 '+index+' / '+total;
+    $('qText').textContent=success?(score===total?'PERFECT!':'CLEAR!'):"TIME'S UP";
+    $('statusText').textContent=(reviewMode?'復習結果：':'結果：')+score+' / '+total+'問正解。'+(missed.length?' 下の単語をもう一度確認しよう！':' 全問正解、おめでとう！');
+    if(!success)$('time').textContent='0:00';
+    if(!reviewMode){record.attempts++;if(record.best===null||score>record.best)record.best=score;}
+    if(record.date!==dayStamp()){record.date=dayStamp();record.rewards=0;}
+    if(success){record.rewards++;setBear('win');playWinSound();toast('🎁 ご褒美を獲得！');}else{setBear('fail');toast('🐻 もう一度チャレンジ！');}
+    saveRecord();updateRecordUI();updateProgress(index);renderMissed();controls(false);$('wordList').hidden=false;
+    $('startBtn').textContent='もう一度全問';$('reviewBtn').disabled=false;
+  }
+  function start(words=lesson.words,isReview=false){
+    if(state==='playing'||!words.length)return;
+    stop();unlockAudio();reviewMode=isReview;total=words.length;index=0;score=0;missed=[];
+    questions=buildQuestions(words);limit=Number($('timeSetting').value);deadline=performance.now()+limit*1000;
+    state='playing';$('wordList').open=false;$('wordList').hidden=true;
+    $('time').textContent=formatTime(limit);$('time').classList.remove('time-low');
+    $('limitBadge').textContent='Finish in '+formatTime(limit);
+    $('missedCard').hidden=true;controls(true);$('restartBtn').disabled=false;setBear('playing');updateProgress(0);renderQuestion();
+    timer=setInterval(tick,100);
+  }
+  function reset(){
+    stop();state='idle';locked=true;index=0;score=0;total=lesson.words.length;missed=[];reviewMode=false;
+    limit=Number($('timeSetting').value);$('time').textContent=formatTime(limit);$('time').classList.remove('time-low');
+    $('limitBadge').textContent='Finish in '+formatTime(limit);
+    $('qText').textContent='Start を押してね';$('qCounter').textContent='Q 0 / '+lesson.words.length;
+    $('wordNumber').textContent='No. '+String(lesson.words[0].id).padStart(3,'0')+'–'+String(lesson.words.at(-1).id).padStart(3,'0');
+    $('choices').replaceChildren();$('statusText').textContent='全問をシャッフルして出題します。';
+    $('dirTag').textContent='↔ 英語 ⇄ 日本語';$('startBtn').textContent='Start / はじめる';
+    $('wordList').hidden=false;renderMissed();updateProgress(0);setBear('idle');controls(false);
+  }
+  function chooseLesson(selected){
+    const next=LESSONS.find(x=>x.key===selected);if(!next||state==='playing')return;
+    lesson=next;record=readRecord();reset();updateRecordUI();
+    $('lessonTitle').textContent=lesson.title;document.title=lesson.title+' | Bear Vocab Quiz';
+    $('lessonSubtitle').textContent=lesson.category+' / No. '+String(lesson.words[0].id).padStart(3,'0')+'–'+String(lesson.words.at(-1).id).padStart(3,'0')+' / '+total+'語';
+    $('wordListSummary').textContent=lesson.title+' の単語を確認する';$('wordListBody').replaceChildren();
+    lesson.words.forEach(w=>{const tr=document.createElement('tr');[String(w.id).padStart(3,'0'),w.en,w.ja].forEach(value=>{const td=document.createElement('td');td.textContent=value;tr.appendChild(td);});$('wordListBody').appendChild(tr);});
+    if($('lessonSelect'))$('lessonSelect').value=lesson.key;
+    document.querySelectorAll('.lesson-card').forEach(b=>{const selected=b.dataset.key===lesson.key;b.classList.toggle('active',selected);b.setAttribute('aria-pressed',String(selected));});
+    try{if(LESSONS.length>1)history.replaceState(null,'','#'+lesson.key);}catch(_){}
+  }
+  $('startBtn').addEventListener('click',()=>start());
+  $('restartBtn').addEventListener('click',reset);
+  $('reviewBtn').addEventListener('click',()=>{const words=missed.map(x=>x.word);start(words,true);});
+  $('timeSetting').addEventListener('change',()=>{if(state!=='playing')reset();});
+  $('soundSetting').addEventListener('change',unlockAudio);
+  if($('lessonSelect'))$('lessonSelect').addEventListener('change',e=>chooseLesson(e.target.value));
+  document.querySelectorAll('.lesson-card').forEach(b=>b.addEventListener('click',()=>{chooseLesson(b.dataset.key);window.scrollTo({top:0,behavior:'smooth'});}));
+  document.addEventListener('keydown',e=>{if(['SELECT','INPUT','TEXTAREA'].includes(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;const n=Number(e.key);if($('mode').selectedIndex<3&&n>=1&&n<=4&&state==='playing'){e.preventDefault();pick(n-1);}});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&state==='playing')tick();});
+  window.addEventListener('hashchange',()=>{if(LESSONS.length>1)chooseLesson(location.hash.slice(1));});
+  chooseLesson(LESSONS.some(x=>x.key===location.hash.slice(1))?location.hash.slice(1):LESSONS[0].key);
+})();
+</script>
+</body>
+
+</html>
